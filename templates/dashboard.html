@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    .dashboard-container{
+        background-color: #c0dcf1;
+        padding-top: 10px;
+        border-radius: 2%;
+        padding-top: 5px;
+        padding-bottom : 5px;
+        border: solid   rgb(151, 151, 151);
+        border-width: 1px;
+        /* padding-left: 10px;
+        padding-right: 10px; */
+        max-width: 85%;
+        font-family: "Atkinson Hyperlegible Mono", serif;
+        font-optical-sizing: auto;
+        font-weight: large;
+        font-style: normal;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+    }
+    .dash{
+        padding-top: 5px;
+        padding-bottom: 15px;
+        /* color: #eef2f4; */
+    }
+    .profile-section {
+    padding: 10px;
+    border-radius: 5px;
+    }
+
+    .profile-card {
+        background-color: #f5f8f6 !important;
+        padding: 15px;
+        border-radius: 5px;
+    }
+
+    .classroom-section{
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+</style>
+<div class="dashboard-container">
+    <h1 class="mb-auto dash" style="text-align: center; font-weight: 750;">Dashboard</h1>
+    <!-- Profile Card - Now at the top -->
+    <div class="profile-section mb-4">
+        <div class="card profile-card">
+            <h3>Profile Information</h3>
+            <p><strong>Username:</strong> {{ user.username }}</p>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p><strong>Role:</strong> {{ user.role|capitalize }}</p>
+        </div>
+    </div>
+    
+    <!-- Classroom Section -->
+    <div class="classroom-section">
+        {% if user.role == 'teacher' %}
+            <div class="card classroom-card" style = "background-color: #f5f8f6;">
+                <h3>Your Classroom</h3>
+                {% if classroom %}
+                <div class="code-display">
+                    Classroom Code: <span id="classroomCode" style="margin-left: 0%;">{{ classroom.code }}</span>
+                    <button onclick="copyCode()" class="btn btn-sm btn-secondary ms-2">Copy</button>
+                </div>
+  
+                  
+                    <div class="mt-3">
+                        <a href="{{ url_for('add_assignment', classroom_code=classroom.code) }}" class="btn btn-primary">Add Assignment</a>
+                        <a href="{{ url_for('view_classroom', classroom_code=classroom.code) }}" class="btn btn-info">View Classroom</a>
+                    </div>
+                    <h4 class="mt-4">Enrolled Students</h4>
+                    {% if classroom.students %}
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Student Name</th>
+                                        <th>Assignments Done</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for student in classroom.students %}
+                                        <tr>
+                                            <td>{{ student }}</td>
+                                            <td>
+                                                {% set completed = namespace(count=0) %}
+                                                {% for assignment in classroom.assignments %}
+                                                    {% if assignment.submissions and student in assignment.submissions %}
+                                                        {% set completed.count = completed.count + 1 %}
+                                                    {% endif %}
+                                                {% endfor %}
+                                                {{ completed.count }}/{{ classroom.assignments|length }}
+                                            </td>
+                                            <td>
+                                                <a href="{{ url_for('view_student_assignments', 
+                                                                   classroom_code=classroom.code, 
+                                                                   student_username=student) }}" 
+                                                   class="btn btn-sm btn-info">View All Assignments</a>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p>No students have joined yet.</p>
+                    {% endif %}
+                {% endif %}
+            </div>
+        {% else %}
+            <!-- Student dashboard remains unchanged -->
+            <div class="card classroom-card">
+                <h3>Your Classrooms</h3>
+                {% if joined_classrooms %}
+                    {% for classroom in joined_classrooms %}
+                        <div class="card mb-3">
+                            <p><strong>Teacher:</strong> {{ classroom.teacher }}</p>
+                            <p><strong>Code:</strong> {{ classroom.code }}</p>
+                            <a href="{{ url_for('view_classroom', classroom_code=classroom.code) }}" class="btn btn-info">View Classroom</a>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p>You haven't joined any classrooms yet.</p>
+                {% endif %}
+                <a href="{{ url_for('join_classroom') }}" class="btn btn-primary mt-3">Join New Classroom</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+.table-responsive {
+    margin-top: 20px;
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.btn-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+}
+
+.table-responsive {
+    margin-top: 20px;
+}
+
+.table {
+    margin-bottom: 0;
+    width: 100%;
+}
+
+/* Equal column spacing */
+.table th,
+.table td {
+    width: 33.33%;  /* Divides space equally among 3 columns */
+    text-align: center;  /* Centers the content */
+    vertical-align: middle;  /* Vertically centers content */
+    padding: 15px;  /* Added more padding for better spacing */
+}
+
+.btn-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    width: auto;  /* Allows button to maintain its natural width */
+}
+
+/* Optional: Add some styling to make the table more attractive */
+.table thead th {
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #dee2e6;
+    font-weight: 600;
+}
+
+.table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+
+</style>
+
+<script>
+function copyCode() {
+  // Get only the text content from the dedicated element
+  const codeText = document.getElementById('classroomCode').textContent.trim();
+
+  // Use the Clipboard API to copy the text
+  navigator.clipboard.writeText(codeText)
+    .then(() => {
+      console.log('Code copied successfully!');
+    })
+    .catch(err => {
+      console.error('Failed to copy text: ', err);
+    });
+}
+
+</script>
+{% endblock %}

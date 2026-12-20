@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container view-submission-container">
+    <h2 style="text-align: center;margin-bottom: 25px;">Assignment Submission</h2>
+    <div class="card mb-4">
+        <div class="card-body">
+            <h3 style="text-align: center; font-size: 2em; color: black;">{{ assignment.title }}</h3>
+            <h4>Questions:</h4>
+            {% for question in assignment.questions.split('Q')[1:] %}
+                <div class="question-block mb-2">
+                    <p class="card-text"><strong>Q{{ question.strip() }}</strong></p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <h3 >{{ student_username }}'s Submission:</h3>
+        <div class="card mb-3">
+            <div class="card-body">
+                {% for answer in submission.answer.split('Q')[1:] %}
+                    <div class="answer-block mb-2">
+                        <p class="card-text"><strong>Q{{ answer.strip() }}</strong></p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="alert alert-info">
+            {% if submission.grade_details %}
+                <h4>Score: {{ submission.score }} / {{ submission.max_score }}</h4>
+                <p><strong>Feedback:</strong> {{ submission.grade_details.feedback }}</p>
+
+                <table class="grading-table mt-3">
+                    <thead>
+                        <tr>
+                            <th style="text-align: left;">Criterion</th>
+                            <th style="text-align: left;">Points</th>
+                            <th style="text-align: left;">Comment</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in submission.grade_details.rubric_breakdown %}
+                        <tr>
+                            <td class="label">{{ item.criterion }}</td>
+                            <td>{{ item.awarded_points }} / {{ item.max_points }}</td>
+                            <td>{{ item.comment }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                {% if submission.grade_details.strengths %}
+                <div class="mt-3">
+                    <strong>Strengths:</strong>
+                    <ul>
+                        {% for s in submission.grade_details.strengths %}
+                        <li>{{ s }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                {% if submission.grade_details.improvements %}
+                <div class="mt-2">
+                    <strong>Areas for Improvement:</strong>
+                    <ul>
+                        {% for imp in submission.grade_details.improvements %}
+                        <li>{{ imp }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+            {% else %}
+                <pre style="white-space: pre-wrap; margin: 0;">{{ submission.grade }}</pre>
+            {% endif %}
+        </div>
+        <small class="text-muted">Submitted on: {{ submission.date_submitted.strftime('%Y-%m-%d %H:%M:%S') }}</small>
+    </div>
+</div>
+
+<style>
+.grading-table {
+    width: 100%;
+}
+.grading-table td.label {
+    width: 120px;
+    vertical-align: top;
+    font-weight: bold;
+}
+.grading-table td {
+    padding: 5px;
+}
+
+.question-block, .answer-block {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.question-block:last-child, .answer-block:last-child {
+    border-bottom: none;
+}
+.view-submission-container{
+    font-family: "Atkinson Hyperlegible Mono", serif !important;
+        font-optical-sizing: auto;
+        font-weight: large;
+        font-style: normal;
+    background-color: #c0dcf1;
+    padding: 2.5%;
+    border-radius: 1%;
+}
+h3{
+    border-bottom: none !important;
+    /* color: #f9f8fa; */
+    /* font-family: Poppins; */
+}
+</style>
+{% endblock %}

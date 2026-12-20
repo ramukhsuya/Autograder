@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container student-assignment-container">
+    <h2 style="text-align: center; margin-bottom: 20px;">Student Assignment Overview</h2>
+    
+    <div class="card mb-4">
+        <div class="card-body">
+            <h3 style="text-align: center;">{{ student_username }}'s Assignments</h3>
+            <p class="text-center">
+                <strong>Total Assignments:</strong> {{ classroom.assignments|length }} | 
+                <strong>Completed:</strong> {{ completed_count }} | 
+                <strong>Pending:</strong> {{ classroom.assignments|length - completed_count }}
+            </p>
+        </div>
+    </div>
+
+    <div class="assignments-list">
+        {% if classroom.assignments %}
+            {% for assignment in classroom.assignments %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <!-- Assignment Status with View Details Button -->
+                        <div class="status-badge mb-3 d-flex justify-content-between align-items-center">
+                            <div class="badge-container">
+                                {% if assignment.submissions and student_username in assignment.submissions %}
+                                    <div class="badge-wrapper">
+                                        <span class="badge bg-success">Completed</span>
+                                    </div>
+                                    {% set submission = assignment.submissions[student_username] %}
+                                    <div class="badge-wrapper">
+                                        <span class="badge bg-info " style="background-color: rgb(0,94,194) !important;">
+                                            Grade: {{ submission.grade.split('Total Marks:')[1].strip() }}
+                                        </span>
+                                    </div>
+                                {% else %}
+                                    <div class="badge-wrapper">
+                                        <span class="badge bg-warning">Pending</span>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <h4 class="card-title" style="text-align: center; font-size: 1.5em;">{{ assignment.title }}</h4>
+                            <button class="btn btn-sm btn-secondary" 
+                                    onclick="toggleDetails('details-{{ loop.index }}')"
+                                    id="btn-{{ loop.index }}">
+                                View Details
+                            </button>
+                        </div>
+
+                        <!-- Assignment Details (Hidden by default) -->
+                        <div class="assignment-details" id="details-{{ loop.index }}" style="display: none;">
+                            <h5>Questions:</h5>
+                            <div class="questions-list">
+                                {% for question in assignment.questions.split('Q')[1:] %}
+                                    <div class="question-block mb-2">
+                                        <p class="card-text"><strong>Q{{ question.strip() }}</strong></p>
+                                    </div>
+                                {% endfor %}
+                            </div>
+
+                            {% if assignment.submissions and student_username in assignment.submissions %}
+                                <h5 class="mt-3">Student's Answer:</h5>
+                                <div class="answers-list">
+                                    {% for answer in assignment.submissions[student_username].answer.split('Q')[1:] %}
+                                        <div class="answer-block mb-2">
+                                            <p class="card-text"><strong>Q{{ answer.strip() }}</strong></p>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+
+                                <h5 class="mt-3">Grading Details:</h5>
+                                <div class="alert alert-info">
+                                    <table class="grading-table">
+                                        {% for question in assignment.submissions[student_username].grade.split('\n\n') %}
+                                            {% if question.startswith('Q') %}
+                                                <tr>
+                                                    <td class="label">{{ question.split(':')[0] }}:</td>
+                                                    <td>Marks allotted: {{ question.split('Marks allotted:')[1].split('Explanation:')[0] }}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="label">Explanation:</td>
+                                                    <td>{{ question.split('Explanation:')[1] }}</td>
+                                                </tr>
+                                            {% elif question.startswith('Total') %}
+                                                <tr>
+                                                    <td class="label">Total Marks:</td>
+                                                    <td>{{ question.split('Total Marks:')[1] }}</td>
+                                                </tr>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </table>
+                                </div>
+                                <small class="text-muted">Submitted on: {{ assignment.submissions[student_username].date_submitted.strftime('%Y-%m-%d %H:%M:%S') }}</small>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-info">No assignments available in this classroom.</div>
+        {% endif %}
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Back to Dashboard</a>
+    </div>
+</div>
+
+<style>
+.d-flex {
+    display: flex;
+}
+
+.justify-content-between {
+    justify-content: space-between;
+}
+
+.align-items-center {
+    align-items: center;
+}
+
+.btn-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+}
+
+.badge-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.badge-wrapper {
+    margin-bottom: 5px;
+}
+
+.badge {
+    width: 200px;
+    text-align: center;
+    display: inline-block;
+    font-size: 1.2em;
+    padding: 10px 20px;
+    font-weight: 500;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.badge.bg-info {
+    font-size: 1.1em;
+    font-weight: 600;
+}
+.student-assignment-container{
+    background-color: #c0dcf1;
+    padding:2.5%;
+    border-radius: 1%;
+}
+</style>
+
+<script>
+function toggleDetails(detailsId) {
+    const details = document.getElementById(detailsId);
+    const button = document.getElementById('btn-' + detailsId.split('-')[1]);
+    
+    if (details.style.display === "none") {
+        details.style.display = "block";
+        button.textContent = "Hide Details";
+    } else {
+        details.style.display = "none";
+        button.textContent = "View Details";
+    }
+}
+</script>
+{% endblock %}

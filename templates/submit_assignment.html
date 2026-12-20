@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container submit-assignment-container">
+    <h2 style="text-align: center; margin-bottom: 25px; color:#f9f8fa;">Assignment</h2>
+    <div class="card mb-4">
+        <div class="card-body">
+            <h3>{{ assignment.title }}</h3>
+            <h4>Questions:</h4>
+            <div class="questions-list">
+                {% for question in assignment.questions.split('Q')[1:] %}
+                    <div class="question-block mb-2">
+                        <p class="card-text"><strong>Q{{ question.strip() }}</strong></p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    {% if submitted_answer %}
+    <div class="mt-4">
+        <h3 style="font-family: Poppins; color: #f9f8fa;">Your Submission:</h3>
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="model-answers-list">
+                    {% for answer in submitted_answer.split('Q')[1:] %}
+                        <div class="answer-block mb-2">
+                            <p class="card-text"><strong>Q{{ answer.strip() }}</strong></p>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        <div class="alert alert-info">
+            <table class="grading-table">
+                {% for question in grade.split('\n\n') %}
+                    {% if question.startswith('Q') %}
+                        <tr>
+                            <td class="label">{{ question.split(':')[0] }}:</td>
+                            <td>Marks allotted: {{ question.split('Marks allotted:')[1].split('Explanation:')[0] }}</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Explanation:</td>
+                            <td>{{ question.split('Explanation:')[1] }}</td>
+                        </tr>
+                    {% elif question.startswith('Total') %}
+                        <tr>
+                            <td class="label">Total Marks:</td>
+                            <td>{{ question.split('Total Marks:')[1] }}</td>
+                        </tr>
+                    {% endif %}
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+    {% else %}
+        <!-- Form section remains unchanged -->
+        <form method="POST" enctype="multipart/form-data">
+            <div class="mb-3" style="color: #f8f9fa;">
+                <label class="form-label" style="font-size: 1.2em;">Submit Your Answer</label>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="answer_type" id="text_answer" value="text" checked>
+                    <label class="form-check-label" for="text_answer">
+                        Text Submission
+                    </label>
+                </div>
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="radio" name="answer_type" id="pdf_answer" value="pdf">
+                    <label class="form-check-label" for="pdf_answer">
+                        PDF Submission
+                    </label>
+                </div>
+
+                <div id="text_input_div">
+                    <textarea class="form-control" id="answer_text" name="answer_text" rows="10" 
+                              placeholder="Format your answers as:&#10;Q1. Your answer for first question&#10;Q2. Your answer for second question"></textarea>
+                </div>
+
+                <div id="pdf_input_div" style="display: none;">
+                    <input type="file" class="form-control" id="answer_pdf" name="answer_pdf" accept=".pdf">
+                    <small class="text-muted" style="color: #f9f8fa !important; margin-top: 10px;">Supported format: PDF</small>
+                </div>
+            </div>
+            <div class="submit-for-grading-button" style="text-align: center;">
+            <button type="submit" class="btn btn-primary">Submit for Grading</button>
+        </div>
+        </form>
+
+        <!-- JavaScript remains unchanged -->
+        <script>
+             document.querySelectorAll('input[name="answer_type"]').forEach((elem) => {
+                elem.addEventListener("change", function(event) {
+                    const textDiv = document.getElementById("text_input_div");
+                    const pdfDiv = document.getElementById("pdf_input_div");
+                    const textInput = document.getElementById("answer_text");
+                    const pdfInput = document.getElementById("answer_pdf");
+
+                    if (event.target.value === "text") {
+                        textDiv.style.display = "block";
+                        pdfDiv.style.display = "none";
+                        textInput.required = true;
+                        pdfInput.required = false;
+                    } else {
+                        textDiv.style.display = "none";
+                        pdfDiv.style.display = "block";
+                        textInput.required = false;
+                        pdfInput.required = true;
+                    }
+                });
+            });
+        </script>
+    {% endif %}
+</div>
+
+<style>
+.question-block, .answer-block {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.question-block:last-child, .answer-block:last-child {
+    border-bottom: none;
+}
+
+.questions-list, .model-answers-list {
+    background-color: #f8f9fa;
+    border-radius: 5px;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+.grading-table {
+    width: 100%;
+}
+.grading-table td.label {
+    width: 120px;
+    vertical-align: top;
+    font-weight: bold;
+}
+.grading-table td {
+    padding: 5px;
+}
+.submit-assignment-container{
+    background-color: #c0dcf1;
+    font-family: "Atkinson Hyperlegible Mono", serif !important;
+        font-optical-sizing: auto;
+        font-weight: large;
+        font-style: normal;
+    border-radius: 1%;
+    padding: 2.5%;
+}
+h3{
+    border-bottom: none !important;
+}
+</style>
+{% endblock %}
