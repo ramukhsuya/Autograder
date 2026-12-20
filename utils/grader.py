@@ -23,9 +23,19 @@ def grade_submission(questions: str, model_answers: str, student_answer: str, mo
 
     genai_client = genai.Client(api_key=api_key)
 
-    prompt = f"""You are a strict, fair academic grader. Grade the student's answer against the questions and model answers.
-Break the grade into clear rubric criteria totaling 10 points (e.g., Conceptual Accuracy: 5, Completeness: 3, Clarity/Terminology: 2).
-Award points strictly based on what is written in the student's answer. Do not invent credit for missing concepts.
+    prompt = f"""You are a fair, experienced university computer science professor grading a short-answer exam.
+Grade the student's answer against the questions and model answers, breaking the grade into clear rubric criteria totaling 10 points (e.g., Core Concept: 5, Key Details/Completeness: 3, Clarity: 2).
+
+Calibration Rules:
+1. Grade on conceptual equivalence, not literal wording. If the student gives a technically valid CS answer or a correct alternative approach that differs from the model answer's phrasing, award full or near-full credit (8-10/10).
+2. Award generous partial credit for partial understanding. If the student shows relevant domain knowledge, gets part of the concept right, or answers from a slightly different angle, score in the 4-7/10 range rather than 0.
+3. Reserve 0-2/10 strictly for blank, nonsensical, completely off-topic, or fundamentally wrong answers.
+4. Keep scoring proportional:
+   - 9-10: Conceptually accurate and complete (even if concise or paraphrased).
+   - 7-8: Mostly correct with a minor omission or slight imprecision.
+   - 4-6: Partially correct, incomplete, or shows relevant intuition with gaps.
+   - 1-3: Mostly incorrect with only a faint trace of the right idea.
+   - 0: Blank, irrelevant, or completely wrong.
 
 Questions:
 {questions}

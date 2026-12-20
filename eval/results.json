@@ -1,0 +1,286 @@
+{
+  "summary": {
+    "n_evaluated": 25,
+    "ai_vs_human_qwk": 0.8701,
+    "human_vs_human_qwk": 0.5808,
+    "mae": 1.08,
+    "within_1_point_pct": 68.0
+  },
+  "details": [
+    {
+      "id": "3.4",
+      "question": "What is the main advantage associated with function arguments that are passed by reference? (10 marks)",
+      "model_answer": "It avoids making copies of large data structures when calling functions.",
+      "student_answer": "you don't make another copy and waste memory",
+      "human_avg_10": 10,
+      "human_me_10": 10,
+      "human_other_10": 10,
+      "ai_score": 10,
+      "abs_error": 0
+    },
+    {
+      "id": "6.1",
+      "question": "What is a pointer? (10 marks)",
+      "model_answer": "A variable that contains the address in memory of another variable.",
+      "student_answer": "it is a type that points to something else. It is the memory address of something else",
+      "human_avg_10": 9,
+      "human_me_10": 10,
+      "human_other_10": 8,
+      "ai_score": 10,
+      "abs_error": 1
+    },
+    {
+      "id": "8.3",
+      "question": "How can you implement a stack with an array? (10 marks)",
+      "model_answer": "Keep the top of the stack toward the end of the array, so the push and pop operations will add or remove elements from the right side of the array.",
+      "student_answer": "Create a int value that stores the \"head\" of the stack. Increment the top when one element is pushed and decrement after it is popped.",
+      "human_avg_10": 10,
+      "human_me_10": 10,
+      "human_other_10": 10,
+      "ai_score": 10,
+      "abs_error": 0
+    },
+    {
+      "id": "1.1",
+      "question": "What is the role of a prototype program in problem solving? (10 marks)",
+      "model_answer": "To simulate the behaviour of portions of the desired software product.",
+      "student_answer": "A prototype program provides a basic groundwork from which to further enhance and improve a solution to a problem.",
+      "human_avg_10": 4,
+      "human_me_10": 4,
+      "human_other_10": 4,
+      "ai_score": 8,
+      "abs_error": 4
+    },
+    {
+      "id": "12.9",
+      "question": "How do you delete a node from a binary search tree? (10 marks)",
+      "model_answer": "Find the node, then replace it with the leftmost node from its right subtree (or the rightmost node from its left subtree).",
+      "student_answer": "Set the nodes to NULL, where that it doesn't point to anything, and the use the DELETE opertator to clear space from memory.",
+      "human_avg_10": 3,
+      "human_me_10": 0,
+      "human_other_10": 6,
+      "ai_score": 2,
+      "abs_error": 1
+    },
+    {
+      "id": "2.1",
+      "question": "What is typically included in a class definition? (10 marks)",
+      "model_answer": "Data members (attributes) and member functions.",
+      "student_answer": "class variables, function definitions for the class",
+      "human_avg_10": 10,
+      "human_me_10": 10,
+      "human_other_10": 10,
+      "ai_score": 10,
+      "abs_error": 0
+    },
+    {
+      "id": "4.1",
+      "question": "What are the two different ways of specifying the length of an array? (10 marks)",
+      "model_answer": "In the array declaration, or by using an initializer list.",
+      "student_answer": "Specify an arrays size with a constant variable. And setting array elements with calculations.",
+      "human_avg_10": 7,
+      "human_me_10": 4,
+      "human_other_10": 10,
+      "ai_score": 4,
+      "abs_error": 3
+    },
+    {
+      "id": "5.3",
+      "question": "What is the number of operations for insertion sort under a best-case scenario, and what is the best-case scenario? (10 marks)",
+      "model_answer": "N (the length of the array) operations achieved for a sorted array.",
+      "student_answer": "very simplistic it moves one element from the list by one and inserting them in their correct position into a new slot then starting over. best case is (0)1",
+      "human_avg_10": 5,
+      "human_me_10": 4,
+      "human_other_10": 6,
+      "ai_score": 4,
+      "abs_error": 1
+    },
+    {
+      "id": "4.3",
+      "question": "How are arrays passed to functions? (10 marks)",
+      "model_answer": "by reference.",
+      "student_answer": "Specify array name without brackets. Array size is normally passed as another argument so the function can process the specific number of elements in the array. Arrays are passed by reference. Individual array elements passed by value. Functions that take arrays as arguments.",
+      "human_avg_10": 10,
+      "human_me_10": 10,
+      "human_other_10": 10,
+      "ai_score": 10,
+      "abs_error": 0
+    },
+    {
+      "id": "11.3",
+      "question": "How are objects initialized when they are created? (10 marks)",
+      "model_answer": "By using constructors.",
+      "student_answer": "not answered",
+      "human_avg_10": 0,
+      "human_me_10": 0,
+      "human_other_10": 0,
+      "ai_score": 0,
+      "abs_error": 0
+    },
+    {
+      "id": "12.4",
+      "question": "Briefly, how does selection sort work? (10 marks)",
+      "model_answer": "It selects the minimum from an array and places it on the first position, then it selects the minimum from the rest of the array and places it on the second position, and so forth.",
+      "student_answer": "selection sort  iterates through the array one element @ a time searching for the right and replacing current value with it.",
+      "human_avg_10": 8,
+      "human_me_10": 10,
+      "human_other_10": 6,
+      "ai_score": 5,
+      "abs_error": 3
+    },
+    {
+      "id": "5.3",
+      "question": "What is the number of operations for insertion sort under a best-case scenario, and what is the best-case scenario? (10 marks)",
+      "model_answer": "N (the length of the array) operations achieved for a sorted array.",
+      "student_answer": "the best case scenario for insertion sort is a list that is already sorted. the number of operations would be the same as the number of elements",
+      "human_avg_10": 10,
+      "human_me_10": 10,
+      "human_other_10": 10,
+      "ai_score": 10,
+      "abs_error": 0
+    },
+    {
+      "id": "6.6",
+      "question": "What are the different ways to pass a pointer to a function? (10 marks)",
+      "model_answer": "There are four ways: nonconstant pointer to constant data, nonconstant pointer to nonconstant data, constant pointer to constant data, constant pointer to nonconstant data.",
+      "student_answer": "you can pass a pointer to a pointer or pass a reference to pointer.",
+      "human_avg_10": 5,
+      "human_me_10": 4,
+      "human_other_10": 6,
+      "ai_score": 2,
+      "abs_error": 3
+    },
+    {
+      "id": "11.6",
+      "question": "What is the alternative way to solve a problem that could be solved through recursive functions? (10 marks)",
+      "model_answer": "Through iteration.",
+      "student_answer": "Iteration.",
+      "human_avg_10": 10,
+      "human_me_10": 10,
+      "human_other_10": 10,
+      "ai_score": 10,
+      "abs_error": 0
+    },
+    {
+      "id": "7.6",
+      "question": "What is the main advantage of a doubly-linked list over a basic linked list? (10 marks)",
+      "model_answer": "All the deletion and insertion operations can be performed in constant time, including those operations performed before a given location in the list or at the end of the list.",
+      "student_answer": "Doubly linked lists allow backward movement through the nodes.",
+      "human_avg_10": 7,
+      "human_me_10": 6,
+      "human_other_10": 8,
+      "ai_score": 7,
+      "abs_error": 0
+    },
+    {
+      "id": "4.2",
+      "question": "What is the main difference between strings declared using the type string versus strings declared using an array of characters? (10 marks)",
+      "model_answer": "The strings declared using an array of characters have a null element added at the end of the array.",
+      "student_answer": "strings with type string are just that. Strings. They are not part of an array list at all where as one declared by an array is actually an array of characters able to be pointed and detected.",
+      "human_avg_10": 6,
+      "human_me_10": 4,
+      "human_other_10": 8,
+      "ai_score": 6,
+      "abs_error": 0
+    },
+    {
+      "id": "2.7",
+      "question": "What is the role of a header-file? (10 marks)",
+      "model_answer": "To store a class interface, including data members and member function prototypes.",
+      "student_answer": "the header file has access to the C++ Standard Library and makes certain classes like class string work.",
+      "human_avg_10": 3,
+      "human_me_10": 0,
+      "human_other_10": 6,
+      "ai_score": 3,
+      "abs_error": 0
+    },
+    {
+      "id": "5.3",
+      "question": "What is the number of operations for insertion sort under a best-case scenario, and what is the best-case scenario? (10 marks)",
+      "model_answer": "N (the length of the array) operations achieved for a sorted array.",
+      "student_answer": "Best case-1 Worst Case-N",
+      "human_avg_10": 4,
+      "human_me_10": 0,
+      "human_other_10": 8,
+      "ai_score": 2,
+      "abs_error": 2
+    },
+    {
+      "id": "10.3",
+      "question": "What is a leaf? (10 marks)",
+      "model_answer": "A node that has no children.",
+      "student_answer": "A new item to the tree--a child",
+      "human_avg_10": 6,
+      "human_me_10": 4,
+      "human_other_10": 8,
+      "ai_score": 4,
+      "abs_error": 2
+    },
+    {
+      "id": "7.2",
+      "question": "What is the main advantage of linked lists over arrays? (10 marks)",
+      "model_answer": "The linked lists can be of variable length.",
+      "student_answer": "Linked lists are able to grow and shrink in size as needed",
+      "human_avg_10": 10,
+      "human_me_10": 10,
+      "human_other_10": 10,
+      "ai_score": 10,
+      "abs_error": 0
+    },
+    {
+      "id": "3.7",
+      "question": "What are the similarities between iteration and recursion? (10 marks)",
+      "model_answer": "They both involve repetition; they both have termination tests; they can both occur infinitely.",
+      "student_answer": "they are used to solve the same type of problems. they do a task over and over again until a cirtain conditional statement is reached (its called the base case in recursion).",
+      "human_avg_10": 7,
+      "human_me_10": 6,
+      "human_other_10": 8,
+      "ai_score": 10,
+      "abs_error": 3
+    },
+    {
+      "id": "5.1",
+      "question": "In one sentence, what is the main idea implemented by insertion sort? (10 marks)",
+      "model_answer": "Taking one array element at a time, from left to right, it inserts it in the right position among the already sorted elements on its left.",
+      "student_answer": "Take a number and choose a pivot point and insert the number in the correct position from the pivot point.",
+      "human_avg_10": 6,
+      "human_me_10": 4,
+      "human_other_10": 8,
+      "ai_score": 6,
+      "abs_error": 0
+    },
+    {
+      "id": "1.2",
+      "question": "What stages in the software life cycle are influenced by the testing stage? (10 marks)",
+      "model_answer": "The testing stage can influence both the coding stage (phase 5) and the solution refinement stage (phase 7)",
+      "student_answer": "The Individual components and steps such as  analysis, design, and implementing code  as well as the entire system are tested for execution of the requirements identified during the analysis stage. i.e. Main output",
+      "human_avg_10": 3,
+      "human_me_10": 2,
+      "human_other_10": 4,
+      "ai_score": 4,
+      "abs_error": 1
+    },
+    {
+      "id": "12.2",
+      "question": "What is the experimental approach for measuring the running time of an algorithm? (10 marks)",
+      "model_answer": "Implement the algorithm and measure the physical running time.",
+      "student_answer": "not answered",
+      "human_avg_10": 0,
+      "human_me_10": 0,
+      "human_other_10": 0,
+      "ai_score": 0,
+      "abs_error": 0
+    },
+    {
+      "id": "7.7",
+      "question": "What is the main disadvantage of a doubly-linked list over a basic linked list? (10 marks)",
+      "model_answer": "Extra space required to store the back pointers.",
+      "student_answer": "The main disadvanate is that if hard to remove all items in the list.",
+      "human_avg_10": 4,
+      "human_me_10": 2,
+      "human_other_10": 6,
+      "ai_score": 1,
+      "abs_error": 3
+    }
+  ]
+}
