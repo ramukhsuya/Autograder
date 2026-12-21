@@ -54,7 +54,6 @@ def signup():
     if request.method == 'POST':
         username = request.form['username']
         password = request.form['password']
-        email = request.form['email']
         role = request.form['role']
         
         existing_user = users_collection.find_one({'username': username})
@@ -83,7 +82,6 @@ def signup():
             user_data = {
                 'username': username,
                 'password': hashed_password,
-                'email': email,
                 'role': role,
                 'classroom_code': classroom_code,
                 'classroom_name': classroom_name
@@ -93,7 +91,6 @@ def signup():
             user_data = {
                 'username': username,
                 'password': hashed_password,
-                'email': email,
                 'role': role
             }
         
