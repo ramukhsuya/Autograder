@@ -15,14 +15,14 @@ An automated short-answer grading web application built with **Flask**, **MongoD
 
 ## Evaluation Benchmark (Mohler CS Dataset)
 
-Evaluated on a stratified sample ($n = 25$, rescaled to a 0–10 integer scale) from the Mohler Computer Science short-answer dataset:
+Evaluated on a **100-sample held-out stratified test set** (rescaled to a 0–10 integer scale, disjoint from the 25-sample development set used for prompt calibration). Full per-sample results are committed in `eval/results_test_100.json`.
 
-| Metric | Result |
-| :--- | :---: |
-| **QWK (AI vs. Human Avg)** | **`0.8701`** |
-| **Human–Human QWK Baseline** | `0.5808` |
-| **MAE** | **`1.08 marks`** |
-| **±1-Point Agreement** | **`68.0%`** |
+| Metric | Held-Out Test Set ($n = 100$) | Development Set ($n = 25$) |
+| :--- | :---: | :---: |
+| **QWK (AI vs. Human Avg)** | **`0.7648`** | `0.8701` |
+| **Inter-Grader Agreement (Human–Human QWK)** | `0.4024` | `0.5808` |
+| **MAE** | **`1.57 marks`** | `1.08 marks` |
+| **±1-Point Agreement** | **`57.0%`** | `68.0%` |
 
 ---
 
