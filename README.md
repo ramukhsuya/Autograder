@@ -3,6 +3,14 @@
 An automated short-answer grading web application built with **Flask**, **MongoDB**, and the **Google GenAI SDK (`gemini-2.5-flash`)**. Teachers can create classrooms and assignments (via text or PDF), and students receive instant, deterministic rubric-based scores, feedback, strengths, and areas for improvement.
 
 ---
+## Live Demo
+**[Autograder Live App](https://autograder-wobe.onrender.com)**
+
+> **Note:** Hosted on Render's free tier—the first load after inactivity may take 30–50 seconds to wake up.
+
+### Demo Credentials (Pre-seeded with a graded DBMS assignment)
+* **Teacher Account:** xyz / wer4_!g45
+* **Student Account:**  studentdemo / g3?_p5t@r
 
 ## Key Features
 
